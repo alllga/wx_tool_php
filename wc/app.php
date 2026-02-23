@@ -1,17 +1,36 @@
 <?php
 
-echo "Starting WC Tool \n";
-echo "... \n";
+echo "Starting WC Tool \n \n";
 
-$textFile = $argv[1];
+$textFile = end(array: $argv);
+$textCommand = $argv[1];
 
-if (is_file(filename: $textFile) && is_readable(filename: $textFile)) {
-    echo "Reading File: {$textFile} \n";
+function readBytes($fileName): void
+{
+    try {
+        echo "Reading File: {$fileName} \n";
+        $fileSize = filesize(filename: $fileName);
 
-    $fileSize = filesize(filename: $textFile);
+        echo "File size: {$fileSize} bytes \n";
+    } catch (\Exception $e) {
+        echo "Unknown file {$fileName}. Verify if input was correct.";
+    }
 
-    echo "File size: {$fileSize} bytes \n";
-} else {
-    echo "Unable to access the file. \n Verify if input was correct.";
+}
+
+
+try {
+    $text = match ($textCommand) {
+        "-c" => readBytes(fileName: $textFile),
+        "-l" => "WIP!",
+    };
+} catch (\UnhandledMatchError $e) {
+    if ($textCommand == null || $textCommand == $textFile) {
+        echo "No command given! \n";
+    } else {
+        echo "Unknown command {$textCommand} \n";
+    }
+} finally {
+    echo "Done! \n";
 }
 
