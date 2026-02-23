@@ -1,8 +1,0 @@
-services:
-  wc_php:
-    build:
-      context: .
-      dockerfile: ./wc/Dockerfile
-    container_name: wc_php
-    volumes:
-      - ./wc/:/usr/src/myapp
