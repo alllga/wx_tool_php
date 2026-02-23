@@ -18,11 +18,44 @@ function readBytes($fileName): void
 
 }
 
+function readLines($fileName): void
+{
+    try {
+        $lines = file(filename: $fileName);
+        echo "Reading File: {$fileName} \n";
+        $lineCount = count(value: $lines);
+
+        echo "Line count: {$lineCount} \n";
+    } catch (\Exception $e) {
+        echo "Unknown file {$fileName}. Verify if input was correct.";
+    }
+
+}
+
+function readWords($fileName): void
+{
+    try {
+        $lines = file(filename: $fileName);
+        echo "Reading File: {$fileName} \n";
+
+        $words = 0;
+        foreach ($lines as $line) {
+            $words += str_word_count(string: $line);
+        }
+        echo "Word count: {$words} \n";
+    } catch (\Exception $e) {
+        echo "Unknown file {$fileName}. Verify if input was correct.";
+    }
+
+}
+
 
 try {
     $text = match ($textCommand) {
         "-c" => readBytes(fileName: $textFile),
-        "-l" => "WIP!",
+        "-l" => readLines(fileName: $textFile),
+        "-w" => readWords(fileName: $textFile),
+
     };
 } catch (\UnhandledMatchError $e) {
     if ($textCommand == null || $textCommand == $textFile) {
