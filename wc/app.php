@@ -1,7 +1,17 @@
 <?php
 
-echo"Starting WC Tool";
+echo "Starting WC Tool \n";
+echo "... \n";
 
-$number = readline("Enter a number: ");
+$textFile = $argv[1];
 
-echo"You called for number: ".$number;
+if (is_file(filename: $textFile) && is_readable(filename: $textFile)) {
+    echo "Reading File: {$textFile} \n";
+
+    $fileSize = filesize(filename: $textFile);
+
+    echo "File size: {$fileSize} bytes \n";
+} else {
+    echo "Unable to access the file. \n Verify if input was correct.";
+}
+
